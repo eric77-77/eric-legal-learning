@@ -1,0 +1,1036 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>马伯里诉麦迪逊案 - 交互式网页设计</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e74c3c;
+            --light: #ecf0f1;
+            --dark: #34495e;
+            --success: #2ecc71;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f9f9f9;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--dark));
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        header::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0,0 L100,0 L100,100 Z" fill="rgba(255,255,255,0.1)"/></svg>');
+            background-size: cover;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 0;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            position: relative;
+        }
+        
+        h2 {
+            color: var(--primary);
+            border-bottom: 2px solid var(--secondary);
+            padding-bottom: 0.5rem;
+            margin: 2rem 0 1rem;
+            position: relative;
+            display: inline-block;
+        }
+        
+        h2::after {
+            content: "";
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 50%;
+            height: 2px;
+            background-color: var(--accent);
+        }
+        
+        h3 {
+            color: var(--dark);
+            margin: 1.5rem 0 0.5rem;
+        }
+        
+        .nav-tabs {
+            display: flex;
+            justify-content: center;
+            margin: 1.5rem 0;
+            flex-wrap: wrap;
+            background: white;
+            border-radius: 50px;
+            padding: 0.5rem;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .tab {
+            padding: 0.8rem 1.5rem;
+            background-color: transparent;
+            border: none;
+            cursor: pointer;
+            margin: 0.3rem;
+            border-radius: 30px;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            color: var(--dark);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .tab::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s;
+        }
+        
+        .tab:hover::before {
+            left: 100%;
+        }
+        
+        .tab:hover {
+            background-color: rgba(52, 152, 219, 0.1);
+            color: var(--secondary);
+        }
+        
+        .tab.active {
+            background-color: var(--secondary);
+            color: white;
+            box-shadow: 0 4px 10px rgba(52, 152, 219, 0.3);
+        }
+        
+        .content-section {
+            display: none;
+            padding: 2rem;
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            margin-bottom: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .content-section::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--secondary), var(--accent));
+        }
+        
+        .content-section.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .designer-info {
+            text-align: center;
+            margin-bottom: 2rem;
+            padding: 1.5rem;
+            background: linear-gradient(135deg, var(--light), #fff);
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+            border-left: 4px solid var(--secondary);
+        }
+        
+        .tools-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+        }
+        
+        .tool-card {
+            background: linear-gradient(135deg, #fff, var(--light));
+            padding: 1.5rem;
+            border-radius: 10px;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .tool-card::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(to right, var(--secondary), var(--accent));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.3s ease;
+        }
+        
+        .tool-card:hover::after {
+            transform: scaleX(1);
+        }
+        
+        .tool-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .tool-card i {
+            font-size: 2.5rem;
+            color: var(--secondary);
+            margin-bottom: 1rem;
+            transition: transform 0.3s ease;
+        }
+        
+        .tool-card:hover i {
+            transform: scale(1.1);
+        }
+        
+        .tool-detail {
+            display: none;
+            margin-top: 1rem;
+            padding: 1rem;
+            background-color: rgba(236, 240, 241, 0.7);
+            border-radius: 8px;
+            text-align: left;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        .tool-detail.active {
+            display: block;
+        }
+        
+        .process-steps {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+        }
+        
+        .step {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            padding: 1.5rem;
+            background: linear-gradient(135deg, #fff, var(--light));
+            border-radius: 10px;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+        }
+        
+        .step:hover {
+            transform: translateX(5px);
+        }
+        
+        .step-number {
+            background: linear-gradient(135deg, var(--secondary), var(--accent));
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            flex-shrink: 0;
+            box-shadow: 0 3px 8px rgba(52, 152, 219, 0.3);
+        }
+        
+        .case-info {
+            background: linear-gradient(135deg, #fff, var(--light));
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin: 1.5rem 0;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.05);
+            border-left: 4px solid var(--secondary);
+        }
+        
+        .case-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+        }
+        
+        .case-card {
+            background: linear-gradient(135deg, #fff, var(--light));
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.08);
+            border-top: 4px solid var(--secondary);
+            transition: transform 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .case-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(52, 152, 219, 0.05), rgba(231, 76, 60, 0.05));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .case-card:hover::before {
+            opacity: 1;
+        }
+        
+        .case-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .case-card h3 {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--primary);
+        }
+        
+        .case-card h3 i {
+            color: var(--secondary);
+        }
+        
+        .knowledge-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+        }
+        
+        .knowledge-card {
+            background: linear-gradient(135deg, #fff, var(--light));
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.08);
+            border-top: 4px solid var(--secondary);
+            transition: transform 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .knowledge-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .knowledge-card h3 {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--primary);
+        }
+        
+        .knowledge-card h3 i {
+            color: var(--secondary);
+        }
+        
+        .term-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        .term-table th, .term-table td {
+            padding: 0.8rem;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .term-table th {
+            background: linear-gradient(135deg, var(--secondary), var(--primary));
+            color: white;
+            font-weight: 600;
+        }
+        
+        .term-table tr {
+            transition: background-color 0.2s ease;
+        }
+        
+        .term-table tr:hover {
+            background-color: rgba(52, 152, 219, 0.1);
+        }
+        
+        .term-table tr:last-child td {
+            border-bottom: none;
+        }
+        
+        .highlight {
+            background-color: #fff9c4;
+            padding: 0.2rem 0.4rem;
+            border-radius: 3px;
+            font-weight: 600;
+        }
+        
+        .ai-assistance {
+            background: linear-gradient(135deg, #e8f4fd, #fff);
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin: 1.5rem 0;
+            border-left: 4px solid var(--secondary);
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.05);
+        }
+        
+        .ai-assistance h4 {
+            color: #2980b9;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .ai-assistance h4 i {
+            color: var(--secondary);
+        }
+        
+        .quote-box {
+            background: linear-gradient(135deg, #f8f9fa, #fff);
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin: 1.5rem 0;
+            border-left: 4px solid var(--accent);
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.05);
+            position: relative;
+        }
+        
+        .quote-box::before {
+            content: """;
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            font-size: 3rem;
+            color: rgba(0, 0, 0, 0.1);
+            font-family: Georgia, serif;
+        }
+        
+        .quote-box p {
+            font-style: italic;
+            margin-bottom: 0.5rem;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .quote-author {
+            text-align: right;
+            font-weight: 600;
+            color: var(--dark);
+        }
+        
+        .timeline {
+            position: relative;
+            margin: 2rem 0;
+        }
+        
+        .timeline::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 20px;
+            width: 4px;
+            background: linear-gradient(to bottom, var(--secondary), var(--accent));
+        }
+        
+        .timeline-item {
+            display: flex;
+            margin-bottom: 2rem;
+            position: relative;
+        }
+        
+        .timeline-date {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--secondary), var(--accent));
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            flex-shrink: 0;
+            margin-right: 1.5rem;
+            box-shadow: 0 3px 8px rgba(52, 152, 219, 0.3);
+            z-index: 1;
+        }
+        
+        .timeline-content {
+            background: linear-gradient(135deg, #fff, var(--light));
+            padding: 1rem;
+            border-radius: 8px;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.05);
+            flex: 1;
+        }
+        
+        footer {
+            background: linear-gradient(135deg, var(--primary), var(--dark));
+            color: white;
+            text-align: center;
+            padding: 1.5rem 0;
+            margin-top: 2rem;
+        }
+        
+        @media (max-width: 768px) {
+            .tools-list, .case-details, .knowledge-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .nav-tabs {
+                flex-direction: column;
+                border-radius: 10px;
+            }
+            
+            .tab {
+                border-radius: 8px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1><i class="fas fa-balance-scale"></i> 马伯里诉麦迪逊案交互式网页设计</h1>
+            <p>Marbury v. Madison Case Analysis</p>
+        </div>
+    </header>
+    
+    <div class="container">
+        <div class="designer-info">
+            <h2>设计者：郭恒萁</h2>
+            <p>本网页展示对经典案例"马伯里诉麦迪逊案"的分析与学习成果</p>
+        </div>
+        
+        <div class="nav-tabs">
+            <button class="tab active" data-target="design"><i class="fas fa-laptop-code"></i> 1. 学习网页制作的内容与方式</button>
+            <button class="tab" data-target="case"><i class="fas fa-gavel"></i> 2. 法庭意见书要素</button>
+            <button class="tab" data-target="knowledge"><i class="fas fa-book"></i> 3. 双语知识库</button>
+        </div>
+        
+        <div id="design" class="content-section active">
+            <h2>学习网页制作的内容与方式</h2>
+            
+            <h3>学习内容</h3>
+            <p>点击以下卡片查看详细内容：</p>
+            <div class="tools-list">
+                <div class="tool-card" data-detail="html-detail">
+                    <i class="fab fa-html5"></i>
+                    <h4>HTML5</h4>
+                    <p>构建网页内容和结构</p>
+                    <div class="tool-detail" id="html-detail">
+                        <p><strong>HTML5</strong> 是构建网页内容的标记语言，我学习了：</p>
+                        <ul>
+                            <li>语义化标签（header, section, article, footer等）</li>
+                            <li>表单元素和输入类型</li>
+                            <li>多媒体嵌入（音频、视频）</li>
+                            <li>Canvas绘图和SVG图形</li>
+                            <li>本地存储和离线应用</li>
+                        </ul>
+                        <p>通过HTML5，我能够创建结构清晰、语义明确的网页内容。</p>
+                    </div>
+                </div>
+                <div class="tool-card" data-detail="css-detail">
+                    <i class="fab fa-css3-alt"></i>
+                    <h4>CSS3</h4>
+                    <p>设计网页样式和布局</p>
+                    <div class="tool-detail" id="css-detail">
+                        <p><strong>CSS3</strong> 是用于网页样式设计的语言，我学习了：</p>
+                        <ul>
+                            <li>Flexbox和Grid布局系统</li>
+                            <li>响应式设计和媒体查询</li>
+                            <li>过渡、变换和动画效果</li>
+                            <li>自定义属性和变量</li>
+                            <li>渐变、阴影和滤镜效果</li>
+                        </ul>
+                        <p>通过CSS3，我能够创建美观、响应式的用户界面。</p>
+                    </div>
+                </div>
+                <div class="tool-card" data-detail="js-detail">
+                    <i class="fab fa-js-square"></i>
+                    <h4>JavaScript</h4>
+                    <p>实现交互功能和动态效果</p>
+                    <div class="tool-detail" id="js-detail">
+                        <p><strong>JavaScript</strong> 是用于网页交互的编程语言，我学习了：</p>
+                        <ul>
+                            <li>DOM操作和事件处理</li>
+                            <li>ES6+新特性（箭头函数、解构、模块等）</li>
+                            <li>异步编程（Promise, async/await）</li>
+                            <li>数据存储和API调用</li>
+                            <li>基础算法和数据结构</li>
+                        </ul>
+                        <p>通过JavaScript，我能够为网页添加丰富的交互功能。</p>
+                    </div>
+                </div>
+                <div class="tool-card" data-detail="ui-detail">
+                    <i class="fas fa-palette"></i>
+                    <h4>UI/UX设计</h4>
+                    <p>了解用户体验设计和界面交互原则</p>
+                    <div class="tool-detail" id="ui-detail">
+                        <p><strong>UI/UX设计</strong> 关注用户体验和界面设计，我学习了：</p>
+                        <ul>
+                            <li>用户研究和需求分析</li>
+                            <li>信息架构和导航设计</li>
+                            <li>视觉设计原则和色彩理论</li>
+                            <li>原型设计和可用性测试</li>
+                            <li>无障碍设计和包容性设计</li>
+                        </ul>
+                        <p>通过UI/UX设计原则，我能够创建直观、易用的用户界面。</p>
+                    </div>
+                </div>
+            </div>
+            
+            <h3>学习方式</h3>
+            <div class="case-info">
+                <ul>
+                    <li><i class="fas fa-project-diagram"></i> <strong>项目驱动学习：</strong>通过实际项目应用所学知识，提高实践能力</li>
+                    <li><i class="fas fa-graduation-cap"></i> <strong>在线课程：</strong>利用Coursera、Udemy等平台学习专业课程</li>
+                    <li><i class="fas fa-book"></i> <strong>文档查阅：</strong>参考MDN Web Docs等权威文档解决技术问题</li>
+                    <li><i class="fas fa-users"></i> <strong>社区交流：</strong>参与Stack Overflow、GitHub等技术社区讨论</li>
+                    <li><i class="fas fa-code"></i> <strong>代码实践：</strong>通过CodePen、GitHub等平台分享和迭代代码</li>
+                </ul>
+            </div>
+            
+            <div class="ai-assistance">
+                <h4><i class="fas fa-robot"></i> 利用DeepSeek进行辅助编程</h4>
+                <p>在本项目的开发过程中，我使用了DeepSeek AI助手来：</p>
+                <ul>
+                    <li>生成响应式网页布局的HTML和CSS代码</li>
+                    <li>优化JavaScript交互功能的实现</li>
+                    <li>解决跨浏览器兼容性问题</li>
+                    <li>提供代码重构建议以提高性能和可读性</li>
+                    <li>协助调试和修复代码中的错误</li>
+                </ul>
+                <p>使用AI辅助编程大大提高了开发效率，使我能够专注于设计和内容组织，同时快速实现技术细节。</p>
+            </div>
+            
+            <h3>学习过程</h3>
+            <div class="process-steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div>
+                        <h4>基础学习</h4>
+                        <p>系统学习HTML、CSS和JavaScript的基础语法和核心概念，理解网页的基本结构和样式规则。</p>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div>
+                        <h4>项目规划</h4>
+                        <p>分析项目需求，规划网页结构和功能，设计用户界面和交互流程。</p>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div>
+                        <h4>原型设计</h4>
+                        <p>创建线框图和视觉设计原型，确定颜色方案、字体选择和布局结构。</p>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <div>
+                        <h4>开发实现</h4>
+                        <p>编写HTML结构，添加CSS样式，实现JavaScript交互功能，使用AI辅助解决技术难题。</p>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">5</div>
+                    <div>
+                        <h4>测试优化</h4>
+                        <p>在不同设备和浏览器上测试网页，优化性能、可访问性和用户体验。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div id="case" class="content-section">
+            <h2>法庭意见书要素 (Court Opinion Elements)</h2>
+            
+            <div class="case-info">
+                <h3><i class="fas fa-info-circle"></i> 案件基本信息</h3>
+                <p><strong>案件名称：</strong>William Marbury v. James Madison, Secretary of State of the United States</p>
+                <p><strong>引用：</strong>5 U.S. 137 (1803)</p>
+                <p><strong>法院：</strong>Supreme Court of United States</p>
+                <p><strong>判决日期：</strong>1803年2月24日</p>
+                <p><strong>主审法官：</strong>John Marshall</p>
+            </div>
+            
+            <div class="case-details">
+                <div class="case-card">
+                    <h3><i class="fas fa-landmark"></i> Facts</h3>
+                    <p>In the presidential election of 1800, Thomas Jefferson defeated incumbent John Adams. Before leaving office, Adams appointed several Federalists to judicial positions, including William Marbury as a justice of the peace for the District of Columbia. However, not all commissions were delivered before Adams left office.</p>
+                    <p>When Jefferson took office, his Secretary of State, James Madison, refused to deliver Marbury's commission. Marbury petitioned the Supreme Court for a writ of mandamus to compel Madison to deliver the commission.</p>
+                </div>
+                
+                <div class="case-card">
+                    <h3><i class="fas fa-question-circle"></i> Issues</h3>
+                    <p>1. Does Marbury have a right to the commission?</p>
+                    <p>2. If he has a right, and that right has been violated, do the laws of the United States afford him a remedy?</p>
+                    <p>3. If they do afford him a remedy, is it a mandamus issuing from the Supreme Court?</p>
+                </div>
+                
+                <div class="case-card">
+                    <h3><i class="fas fa-gavel"></i> Holding</h3>
+                    <p>The Supreme Court held:</p>
+                    <ul>
+                        <li>Marbury had a right to the commission</li>
+                        <li>The refusal to deliver the commission violated his legal right</li>
+                        <li>However, the Court could not issue a writ of mandamus because Section 13 of the Judiciary Act of 1789 was unconstitutional</li>
+                    </ul>
+                </div>
+                
+                <div class="case-card">
+                    <h3><i class="fas fa-brain"></i> Reasoning</h3>
+                    <p>Chief Justice Marshall established that the Constitution is the supreme law of the land. Any legislative act contrary to the Constitution is void. The judicial branch has the duty to interpret the law and determine constitutionality.</p>
+                    <p>Marshall reasoned that Section 13 of the Judiciary Act of 1789 expanded the Court's original jurisdiction beyond what was permitted by Article III of the Constitution, making it unconstitutional.</p>
+                </div>
+            </div>
+            
+            <h3>案件时间线</h3>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-date">1800</div>
+                    <div class="timeline-content">
+                        <h4>总统选举</h4>
+                        <p>托马斯·杰斐逊击败现任总统约翰·亚当斯</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-date">1801</div>
+                    <div class="timeline-content">
+                        <h4>午夜法官</h4>
+                        <p>亚当斯在离任前任命多名联邦党人担任司法职务</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-date">1801</div>
+                    <div class="timeline-content">
+                        <h4>委任状未送达</h4>
+                        <p>马伯里的委任状未能在亚当斯离任前送达</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-date">1803</div>
+                    <div class="timeline-content">
+                        <h4>最高法院判决</h4>
+                        <p>马伯里诉麦迪逊案判决，确立司法审查原则</p>
+                    </div>
+                </div>
+            </div>
+            
+            <h3>Significance</h3>
+            <div class="case-info">
+                <p>This case established the principle of judicial review, granting the Supreme Court the power to declare acts of Congress unconstitutional. This decision fundamentally shaped the balance of power among the three branches of the U.S. government and remains one of the most important cases in American constitutional law.</p>
+            </div>
+            
+            <h3>Key Quotes from the Opinion</h3>
+            <div class="quote-box">
+                <p>"It is emphatically the province and duty of the judicial department to say what the law is."</p>
+                <div class="quote-author">- Chief Justice John Marshall</div>
+            </div>
+            
+            <div class="quote-box">
+                <p>"The constitution is either a superior, paramount law, unchangeable by ordinary means, or it is on a level with ordinary legislative acts, and like other acts, is alterable when the legislature shall please to alter it."</p>
+                <div class="quote-author">- Chief Justice John Marshall</div>
+            </div>
+            
+            <div class="quote-box">
+                <p>"If then the courts are to regard the constitution, and the constitution is superior to any ordinary act of the legislature, the constitution, and not such ordinary act, must govern the case to which they both apply."</p>
+                <div class="quote-author">- Chief Justice John Marshall</div>
+            </div>
+        </div>
+        
+        <div id="knowledge" class="content-section">
+            <h2>双语知识库</h2>
+            
+            <div class="knowledge-grid">
+                <div class="knowledge-card">
+                    <h3><i class="fas fa-gavel"></i> 法律术语 (20个)</h3>
+                    <table class="term-table">
+                        <tr>
+                            <th>英文</th>
+                            <th>中文</th>
+                        </tr>
+                        <tr>
+                            <td>Judicial Review</td>
+                            <td>司法审查</td>
+                        </tr>
+                        <tr>
+                            <td>Writ of Mandamus</td>
+                            <td>职务执行令</td>
+                        </tr>
+                        <tr>
+                            <td>Jurisdiction</td>
+                            <td>管辖权</td>
+                        </tr>
+                        <tr>
+                            <td>Constitutionality</td>
+                            <td>合宪性</td>
+                        </tr>
+                        <tr>
+                            <td>Plaintiff</td>
+                            <td>原告</td>
+                        </tr>
+                        <tr>
+                            <td>Defendant</td>
+                            <td>被告</td>
+                        </tr>
+                        <tr>
+                            <td>Appointment</td>
+                            <td>任命</td>
+                        </tr>
+                        <tr>
+                            <td>Commission</td>
+                            <td>委任状</td>
+                        </tr>
+                        <tr>
+                            <td>Secretary of State</td>
+                            <td>国务卿</td>
+                        </tr>
+                        <tr>
+                            <td>Supreme Court</td>
+                            <td>最高法院</td>
+                        </tr>
+                        <tr>
+                            <td>Justice</td>
+                            <td>大法官</td>
+                        </tr>
+                        <tr>
+                            <td>Chief Justice</td>
+                            <td>首席大法官</td>
+                        </tr>
+                        <tr>
+                            <td>Judiciary Act</td>
+                            <td>司法法</td>
+                        </tr>
+                        <tr>
+                            <td>Unconstitutional</td>
+                            <td>违宪的</td>
+                        </tr>
+                        <tr>
+                            <td>Legal Remedy</td>
+                            <td>法律救济</td>
+                        </tr>
+                        <tr>
+                            <td>Original Jurisdiction</td>
+                            <td>原始管辖权</td>
+                        </tr>
+                        <tr>
+                            <td>Appellate Jurisdiction</td>
+                            <td>上诉管辖权</td>
+                        </tr>
+                        <tr>
+                            <td>Federalist</td>
+                            <td>联邦党人</td>
+                        </tr>
+                        <tr>
+                            <td>Precedent</td>
+                            <td>判例</td>
+                        </tr>
+                        <tr>
+                            <td>Separation of Powers</td>
+                            <td>权力分立</td>
+                        </tr>
+                    </table>
+                </div>
+                
+                <div class="knowledge-card">
+                    <h3><i class="fas fa-language"></i> 法律短语 (10个)</h3>
+                    <table class="term-table">
+                        <tr>
+                            <th>英文</th>
+                            <th>中文</th>
+                        </tr>
+                        <tr>
+                            <td>Beyond a reasonable doubt</td>
+                            <td>排除合理怀疑</td>
+                        </tr>
+                        <tr>
+                            <td>Due process of law</td>
+                            <td>法律正当程序</td>
+                        </tr>
+                        <tr>
+                            <td>Equal protection under the law</td>
+                            <td>法律平等保护</td>
+                        </tr>
+                        <tr>
+                            <td>Habeas corpus</td>
+                            <td>人身保护令</td>
+                        </tr>
+                        <tr>
+                            <td>Stare decisis</td>
+                            <td>遵循先例</td>
+                        </tr>
+                        <tr>
+                            <td>Ex post facto law</td>
+                            <td>溯及既往的法律</td>
+                        </tr>
+                        <tr>
+                            <td>Bill of attainder</td>
+                            <td>褫夺公权法案</td>
+                        </tr>
+                        <tr>
+                            <td>Certiorari</td>
+                            <td>调卷令</td>
+                        </tr>
+                        <tr>
+                            <td>Amicus curiae</td>
+                            <td>法庭之友</td>
+                        </tr>
+                        <tr>
+                            <td>Res judicata</td>
+                            <td>既判力</td>
+                        </tr>
+                    </table>
+                </div>
+                
+                <div class="knowledge-card">
+                    <h3><i class="fas fa-comment-alt"></i> 典型句型 (5个)</h3>
+                    <table class="term-table">
+                        <tr>
+                            <th>英文</th>
+                            <th>中文</th>
+                        </tr>
+                        <tr>
+                            <td>The court finds that...</td>
+                            <td>法庭认定……</td>
+                        </tr>
+                        <tr>
+                            <td>It is hereby ordered that...</td>
+                            <td>特此命令……</td>
+                        </tr>
+                        <tr>
+                            <td>The law is clear that...</td>
+                            <td>法律明确规定……</td>
+                        </tr>
+                        <tr>
+                            <td>In accordance with the precedent...</td>
+                            <td>根据先例……</td>
+                        </tr>
+                        <tr>
+                            <td>The plaintiff has failed to demonstrate...</td>
+                            <td>原告未能证明……</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+            
+            <h3>关键概念解释</h3>
+            <div class="case-info">
+                <p><i class="fas fa-star"></i> <strong>司法审查 (Judicial Review):</strong> 法院审查立法和行政行为的合宪性，并宣布违宪行为无效的权力。这是马伯里诉麦迪逊案确立的核心原则。</p>
+                <p><i class="fas fa-star"></i> <strong>职务执行令 (Writ of Mandamus):</strong> 一种法院命令，要求政府官员履行其法定职责。马伯里请求最高法院发出此令，要求麦迪逊交付他的委任状。</p>
+                <p><i class="fas fa-star"></i> <strong>原始管辖权 (Original Jurisdiction):</strong> 法院首次审理案件的权力。与上诉管辖权相对，后者是审查下级法院的判决。</p>
+            </div>
+            
+            <h3>法律概念应用</h3>
+            <div class="case-info">
+                <p>马伯里诉麦迪逊案中确立的<strong class="highlight">司法审查原则</strong>至今仍然是美国宪法体系的核心。这一原则确保了：</p>
+                <ul>
+                    <li>宪法作为国家最高法律的地位</li>
+                    <li>司法部门对立法和行政行为的监督权</li>
+                    <li>三权分立制度中的权力制衡</li>
+                </ul>
+                <p>此案的影响超越了美国国界，成为许多国家宪法司法审查制度的典范。</p>
+            </div>
+        </div>
+    </div>
+    
+    <footer>
+        <div class="container">
+            <p>马伯里诉麦迪逊案交互式网页设计 &copy; 2023 | 设计者：郭恒萁</p>
+            <p>本网页用于教育目的，展示网页设计与法律案例分析的结合</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // 标签页切换功能
+            const tabs = document.querySelectorAll('.tab');
+            const sections = document.querySelectorAll('.content-section');
+            
+            tabs.forEach(tab => {
+                tab.addEventListener('click', function() {
+                    const targetId = this.getAttribute('data-target');
+                    
+                    // 移除所有标签和内容的活动状态
+                    tabs.forEach(t => t.classList.remove('active'));
+                    sections.forEach(s => s.classList.remove('active'));
+                    
+                    // 添加当前标签和内容的活动状态
+                    this.classList.add('active');
+                    document.getElementById(targetId).classList.add('active');
+                });
+            });
+            
+            // 学习内容卡片点击展开功能
+            const toolCards = document.querySelectorAll('.tool-card');
+            
+            toolCards.forEach(card => {
+                card.addEventListener('click', function() {
+                    // 关闭所有其他卡片详情
+                    document.querySelectorAll('.tool-detail').forEach(detail => {
+                        detail.classList.remove('active');
+                    });
+                    
+                    // 切换当前卡片详情
+                    const detailId = this.getAttribute('data-detail');
+                    const detail = document.getElementById(detailId);
+                    detail.classList.toggle('active');
+                });
+            });
+        });
+    </script>
+</body>
+</html>
